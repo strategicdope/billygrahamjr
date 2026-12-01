@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /deed-papers/thanks/
+
+Sitemap: https://billygrahamjr.com/sitemap.xml
