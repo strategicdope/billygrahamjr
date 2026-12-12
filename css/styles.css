@@ -537,3 +537,6 @@ select.signup__input { appearance: none; background-image: linear-gradient(45deg
 .hero__who { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 12px; min-height: 1.4em; }
 .hero__who-role { color: var(--white); white-space: nowrap; }
 @media (max-width: 760px) { .hero__who-sep { display: none; } .hero__who-role { flex-basis: 100%; } }
+.hero__who { align-items: center; gap: 6px 16px; }
+.hero__who-sep { display: inline-block; width: 2px; height: 1.1em; background: var(--gold); }
+@media (max-width: 760px) { .hero__who-sep { display: none; } }
