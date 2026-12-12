@@ -342,11 +342,9 @@ body.modal-open { overflow: hidden; }
   color: var(--gold-deep); text-decoration: none;
 }
 .book__download:hover { background: var(--gold); color: var(--black); border-style: solid; }
-/* Journals: link from the Amazon button to the digital version in the Shop */
-.book__digital { margin-top: -2px; font-family: var(--font-head); font-weight: 700; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-deep); text-decoration: underline; text-underline-offset: 4px; }
-.book__digital:hover { color: var(--black); }
-/* Keep the gold buttons level across the journal cards when only some have the digital link */
-.books--journals .book > .btn:last-child { margin-bottom: 32px; }
+/* Journals: keep the digital-version buttons level, right above the Amazon button */
+.books--journals .book__download { margin-top: auto; }
+.books--journals .book__download + .btn { margin-top: 0; }
 .dl[id] { scroll-margin-top: 110px; }
 
 /* ---------- Deed Papers strip (homepage, above the header) ---------- */
