@@ -345,6 +345,8 @@ body.modal-open { overflow: hidden; }
 /* Journals: link from the Amazon button to the digital version in the Shop */
 .book__digital { margin-top: -2px; font-family: var(--font-head); font-weight: 700; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-deep); text-decoration: underline; text-underline-offset: 4px; }
 .book__digital:hover { color: var(--black); }
+/* Keep the gold buttons level across the journal cards when only some have the digital link */
+.books--journals .book > .btn:last-child { margin-bottom: 32px; }
 .dl[id] { scroll-margin-top: 110px; }
 
 /* ---------- Deed Papers strip (homepage, above the header) ---------- */
