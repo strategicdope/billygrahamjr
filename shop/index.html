@@ -240,26 +240,34 @@
   var names = { 'structure-not-vibes': 'Structure, Not Vibes', 'numbers-not-noise': 'Numbers, Not Noise' };
   var single = modal.querySelector('[data-upsell-single]');
   var opener = null;
-  function open(e) {
-    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
-    e.preventDefault();
-    opener = e.currentTarget;
-    var slug = opener.getAttribute('data-upsell');
+  function show(slug, href) {
     var other = slug === 'structure-not-vibes' ? 'numbers-not-noise' : 'structure-not-vibes';
-    single.href = opener.href;
+    single.href = href;
     modal.querySelector('[data-upsell-other]').textContent = names[other];
     modal.hidden = false;
     document.body.classList.add('modal-open');
     modal.querySelector('.upsell__yes').focus();
   }
+  function open(e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+    e.preventDefault();
+    opener = e.currentTarget;
+    show(opener.getAttribute('data-upsell'), opener.href);
+  }
   function close() {
     modal.hidden = true;
     document.body.classList.remove('modal-open');
+    if (names[location.hash.slice(1)]) history.replaceState(null, '', location.pathname);
     if (opener) opener.focus();
   }
   document.querySelectorAll('[data-upsell]').forEach(function (a) { a.addEventListener('click', open); });
   modal.querySelectorAll('[data-close-upsell]').forEach(function (b) { b.addEventListener('click', close); });
   document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) close(); });
+  // Arriving from the homepage "Get the digital version" button (/shop/#structure-not-vibes):
+  // open the prompt for that journal right away, with the Shop page behind it.
+  var slug = location.hash.slice(1);
+  var link = names[slug] && document.querySelector('.dl__buy a[data-upsell="' + slug + '"]');
+  if (link) { opener = link; show(slug, link.href); }
 })();
 </script>
 
