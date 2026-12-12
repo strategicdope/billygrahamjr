@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600;1,700;1,800&amp;family=Raleway:ital,wght@0,400;0,500;0,700;1,700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/styles.css?v=202612120001">
+  <link rel="stylesheet" href="../css/styles.css?v=202612120002">
 </head>
 <body>
 
@@ -80,7 +80,7 @@
 
       <!-- LIVE: Structure, Not Vibes ($11, Kit) -->
       <article class="dl">
-        <a href="https://billy-graham-jr.kit.com/products/structure-not-vibes" class="dl__cover dl__cover--cream" aria-label="Buy Structure, Not Vibes">
+        <a href="https://billy-graham-jr.kit.com/products/structure-not-vibes" data-upsell="structure-not-vibes" class="dl__cover dl__cover--cream" aria-label="Buy Structure, Not Vibes">
           <img src="../assets/img/journal-structure-not-vibes.jpg" alt="Structure, Not Vibes journal cover" loading="lazy">
         </a>
         <div class="dl__body">
@@ -94,14 +94,14 @@
           </ul>
           <div class="dl__buy">
             <span class="dl__price">$11</span>
-            <a href="https://billy-graham-jr.kit.com/products/structure-not-vibes" class="btn btn--gold btn--sm">Buy now</a>
+            <a href="https://billy-graham-jr.kit.com/products/structure-not-vibes" data-upsell="structure-not-vibes" class="btn btn--gold btn--sm">Buy now</a>
           </div>
         </div>
       </article>
 
       <!-- LIVE: Numbers, Not Noise ($11, Kit) -->
       <article class="dl">
-        <a href="https://billy-graham-jr.kit.com/products/numbers-not-noise" class="dl__cover dl__cover--brown" aria-label="Buy Numbers, Not Noise">
+        <a href="https://billy-graham-jr.kit.com/products/numbers-not-noise" data-upsell="numbers-not-noise" class="dl__cover dl__cover--brown" aria-label="Buy Numbers, Not Noise">
           <img src="../assets/img/journal-numbers-not-noise.jpg" alt="Numbers, Not Noise business tracker cover" loading="lazy">
         </a>
         <div class="dl__body">
@@ -115,7 +115,7 @@
           </ul>
           <div class="dl__buy">
             <span class="dl__price">$11</span>
-            <a href="https://billy-graham-jr.kit.com/products/numbers-not-noise" class="btn btn--gold btn--sm">Buy now</a>
+            <a href="https://billy-graham-jr.kit.com/products/numbers-not-noise" data-upsell="numbers-not-noise" class="btn btn--gold btn--sm">Buy now</a>
           </div>
         </div>
       </article>
@@ -204,6 +204,58 @@
     </nav>
   </div>
 </footer>
+
+<!-- ======================= BUNDLE UPSELL ======================= -->
+<!-- Shows when someone clicks Buy on a single journal. Without JavaScript the links go straight to Kit. -->
+<div class="signup upsell" id="upsell" role="dialog" aria-modal="true" aria-labelledby="upsell-title" hidden>
+  <button type="button" class="signup__backdrop" data-close-upsell aria-label="Close"></button>
+  <div class="signup__panel upsell__panel">
+    <button type="button" class="signup__close" data-close-upsell aria-label="Close">
+      <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 2 L14 14 M14 2 L2 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <div class="upsell__cover"><img src="../assets/img/journal-bundle.jpg" alt="" width="900" height="565"></div>
+    <div class="signup__body upsell__body">
+      <p class="kicker">Before you check out</p>
+      <h2 class="signup__title" id="upsell-title">Get both for <span>$17</span></h2>
+      <p class="upsell__text">Add <strong data-upsell-other>Numbers, Not Noise</strong> for just $6 more and save $5. One journal for your life, one for your business.</p>
+      <div class="upsell__actions">
+        <a href="https://billy-graham-jr.kit.com/products/journal-bundle" class="btn btn--gold upsell__yes">Get the bundle · $17</a>
+        <a href="#" class="btn btn--line upsell__no" data-upsell-single>Just this one · $11</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+// Bundle upsell: a Buy click on a single journal opens the prompt instead of going straight to Kit.
+(function () {
+  var modal = document.getElementById('upsell');
+  if (!modal) return;
+  var names = { 'structure-not-vibes': 'Structure, Not Vibes', 'numbers-not-noise': 'Numbers, Not Noise' };
+  var single = modal.querySelector('[data-upsell-single]');
+  var opener = null;
+  function open(e) {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button === 1) return;
+    e.preventDefault();
+    opener = e.currentTarget;
+    var slug = opener.getAttribute('data-upsell');
+    var other = slug === 'structure-not-vibes' ? 'numbers-not-noise' : 'structure-not-vibes';
+    single.href = opener.href;
+    modal.querySelector('[data-upsell-other]').textContent = names[other];
+    modal.hidden = false;
+    document.body.classList.add('modal-open');
+    modal.querySelector('.upsell__yes').focus();
+  }
+  function close() {
+    modal.hidden = true;
+    document.body.classList.remove('modal-open');
+    if (opener) opener.focus();
+  }
+  document.querySelectorAll('[data-upsell]').forEach(function (a) { a.addEventListener('click', open); });
+  modal.querySelectorAll('[data-close-upsell]').forEach(function (b) { b.addEventListener('click', close); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && !modal.hidden) close(); });
+})();
+</script>
 
 <script src="../js/main.js?v=202612010001"></script>
 <script data-goatcounter="https://billygrahamjr.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>

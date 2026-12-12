@@ -499,3 +499,19 @@ select.signup__input { appearance: none; background-image: linear-gradient(45deg
 .signup__submit:disabled { opacity: 0.7; cursor: wait; }
 @media (max-width: 680px) { .contact-form__row { grid-template-columns: minmax(0, 1fr); } }
 .contact-form__done[hidden], .contact-form__view[hidden], [data-contact-error][hidden] { display: none; }
+
+/* Shop: bundle upsell popup (reuses .signup styles) */
+.upsell__panel { width: min(560px, 100%); flex-direction: column; }
+.upsell__cover { background: #1E1A17; padding: 28px 40px 20px; }
+.upsell__cover img { display: block; width: 100%; height: auto; max-width: 400px; margin: 0 auto; }
+.upsell__body { padding: 30px 40px 36px; }
+.upsell__text { margin: 0; font-size: 16px; line-height: 1.6; color: var(--text-light); }
+.upsell__text strong { color: var(--white); }
+.upsell__actions { display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
+.upsell__actions .btn { width: 100%; text-align: center; }
+.upsell__yes { min-height: 56px; font-size: 14px; }
+@media (max-width: 680px) {
+  .upsell__cover { padding: 44px 32px 12px; }
+  .upsell__cover img { max-width: 260px; }
+  .upsell__body { padding: 22px 22px 28px; }
+}
