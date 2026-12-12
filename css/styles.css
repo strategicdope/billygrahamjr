@@ -342,6 +342,10 @@ body.modal-open { overflow: hidden; }
   color: var(--gold-deep); text-decoration: none;
 }
 .book__download:hover { background: var(--gold); color: var(--black); border-style: solid; }
+/* Journals: link from the Amazon button to the digital version in the Shop */
+.book__digital { margin-top: -2px; font-family: var(--font-head); font-weight: 700; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--gold-deep); text-decoration: underline; text-underline-offset: 4px; }
+.book__digital:hover { color: var(--black); }
+.dl[id] { scroll-margin-top: 110px; }
 
 /* ---------- Deed Papers strip (homepage, above the header) ---------- */
 .promo-strip {
