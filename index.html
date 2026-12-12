@@ -21,7 +21,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,400;0,500;0,600;0,700;0,800;1,600;1,700;1,800&amp;family=Raleway:ital,wght@0,400;0,500;0,700;1,700&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css?v=202612120012">
+  <link rel="stylesheet" href="css/styles.css?v=202612120014">
 </head>
 <body>
 
@@ -50,14 +50,22 @@
     <img src="assets/img/hero-stage.jpg" alt="" width="1600" height="1066" fetchpriority="high">
   </div>
   <div class="container hero__body">
-    <p class="kicker hero__who">Billy Graham Jr<span class="hero__who-sep" aria-hidden="true"></span><span class="hero__who-role">I'm a: <span class="typed" data-typed-items="Speaker, Mentor, Consultant, Leader, Builder">Speaker</span><span class="typed-cursor" aria-hidden="true"></span></span></p>
-    <h1 class="hero__name hero__name--headline">Working hard with <span>no system?</span></h1>
-    <p class="hero__sub">Build one in 90 days.</p>
-    <p class="hero__lede"><strong>Forged by 20 years in the Air Force</strong>, BG helps capable people trade motivation for <em>structure</em> and build a life that runs on their own system.</p>
-    <div class="hero__actions">
-      <a href="#speaking" class="btn btn--gold">Work with BG</a>
-      <a href="https://grindsetters.com" class="btn btn--line">Join Grind Setters</a>
+    <p class="kicker hero__who">Billy Graham Jr. <span aria-hidden="true">·</span> <span class="hero__typed-wrap">I'm a: <span class="typed" data-typed-items="Speaker, Mentor, Consultant, Leader, Builder">Speaker</span><span class="typed-cursor" aria-hidden="true"></span></span></p>
+    <!-- MOCKUP: three headline options. Option 1 shows by default; add ?h=2 or ?h=3 to the URL to preview the others. -->
+    <h1 class="hero__headline" data-headline="1">Working hard with <span>no system?</span></h1>
+    <h1 class="hero__headline" data-headline="2" hidden>Stop renting <span>your future.</span></h1>
+    <h1 class="hero__headline" data-headline="3" hidden>You don't need more motivation. <span>You need a system.</span></h1>
+    <p class="hero__sub" data-headline="1">Build one in 90 days.</p>
+    <p class="hero__sub" data-headline="2" hidden>Build a life that runs on your system, not someone else's.</p>
+    <p class="hero__lede"><strong>Forged by 20 years in the Air Force</strong>, BG helps capable people trade motivation for <em>structure</em> and build a life that runs on their own system. Start free with the Deed Papers.</p>
+    <div class="hero__cta">
+      <a href="deed-papers/#get" class="btn btn--gold btn--lg">
+        <svg width="16" height="16" viewBox="0 0 14 14" aria-hidden="true"><path d="M7 1v8M3.5 5.5 7 9l3.5-3.5M1.5 12.5h11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Get your free Deed Papers
+      </a>
+      <span class="hero__cta-note">Free PDF · 4 worksheets · Lands in your inbox</span>
     </div>
+    <p class="hero__more">Ready for more? <a href="#speaking">Work with BG</a> <span aria-hidden="true">·</span> <a href="https://grindsetters.com">Join Grind Setters</a></p>
     <div class="hero__watch">
       <button type="button" class="watch-btn" data-open-video aria-haspopup="dialog">
         <span class="watch-btn__icon" aria-hidden="true"><svg width="16" height="18" viewBox="0 0 16 18"><path d="M2 1.5 L14.5 9 L2 16.5 Z" fill="currentColor"/></svg></span>
@@ -90,6 +98,15 @@
       <p>If you're ready to stop renting your future and build something that's yours, here's where to start. Join the people who decided to <em>take action</em> and own their system.</p>
     </div>
     <div class="cards">
+      <article class="card card--free">
+        <img src="assets/img/hold-the-deed-stage.jpg" alt="BG speaking on stage at the Live Your Best Life Speakers Tour in Nairobi" loading="lazy">
+        <div class="card__body">
+          <span class="card__tag">Free · Start here</span>
+          <h3 class="card__title">Deed Papers</h3>
+          <p>Four worksheets to find your number, face the fear and build your system. Free, straight to your inbox.</p>
+          <a href="deed-papers/#get" class="btn btn--gold btn--sm">Get them free</a>
+        </div>
+      </article>
       <article class="card">
         <img src="assets/img/grind-setters-workshop.jpg" alt="BG teaching Grind Setters members at a workshop" loading="lazy">
         <div class="card__body">
@@ -99,15 +116,17 @@
           <a href="https://grindsetters.com" class="btn btn--gold btn--sm">Claim your spot</a>
         </div>
       </article>
+<!-- HIDDEN until the Hold the Deed release date is set:
       <article class="card">
         <img src="assets/img/hold-the-deed-stage.jpg" alt="BG speaking on stage at the Live Your Best Life Speakers Tour in Nairobi" loading="lazy">
         <div class="card__body">
           <span class="card__tag">Recorded course · $297</span>
           <h3 class="card__title">Hold the Deed</h3>
           <p>Stop renting your future. Four parts: Numbers, Fear, Scale and Produce.</p>
-          <a href="https://grindsetters.com/#join" class="btn btn--gold btn--sm">Get the course</a>
+          <a href="https://grindsetters.com/#join" class="btn btn&#45;&#45;gold btn&#45;&#45;sm">Get the course</a>
         </div>
       </article>
+      -->
       <article class="card">
         <img src="assets/img/bg-on-stage.jpg" alt="BG on stage at the iChange Nations Global Awards" loading="lazy">
         <div class="card__body">
@@ -155,6 +174,7 @@
         </div>
         <a href="https://grindsetters.com" class="btn btn--gold btn--sm">Get in before doors close</a>
       </li>
+      <!-- HIDDEN until retreat location, dates and sign-up link are ready:
       <li class="event">
         <span class="event__date">Aug 2027</span>
         <div class="event__info">
@@ -163,6 +183,7 @@
         </div>
         <span class="event__soon">Details coming</span>
       </li>
+      -->
     </ul>
   </div>
 </section>
@@ -306,8 +327,28 @@
 <section id="testimonials" class="band band--light">
   <div class="container">
     <div class="heading">
-      <h2 class="heading__quote">“He shines like no other.”</h2>
+      <h2 class="heading__kicker">Real results</h2>
       <span class="divider" aria-hidden="true"></span>
+      <h3 class="heading__title">What changes when you build your system</h3>
+    </div>
+    <!-- MOCKUP: results stories for BG to fill in with real people, real numbers and permission. Nothing here is invented. -->
+    <div class="results">
+      <figure class="result result--placeholder">
+        <div class="result__photo" aria-hidden="true">Photo</div>
+        <div class="result__body">
+          <span class="result__number">[The number, e.g. a dollar amount, a launch, a promotion]</span>
+          <blockquote><strong>Before:</strong> [Where they were stuck, in their words]<br><strong>After:</strong> [What changed after working with BG]</blockquote>
+          <figcaption>[Name] <span>[Role or city] · [Program: Grind Setters, coaching or event]</span></figcaption>
+        </div>
+      </figure>
+      <figure class="result result--placeholder">
+        <div class="result__photo" aria-hidden="true">Photo</div>
+        <div class="result__body">
+          <span class="result__number">[The number]</span>
+          <blockquote><strong>Before:</strong> [Where they were stuck]<br><strong>After:</strong> [What changed]</blockquote>
+          <figcaption>[Name] <span>[Role or city] · [Program]</span></figcaption>
+        </div>
+      </figure>
     </div>
     <div class="endorse">
       <div class="endorse__video">
@@ -325,13 +366,15 @@
         <figcaption>Keith Butler</figcaption>
       </figure>
       <figure class="quote">
-        <blockquote>Thank you for coming to Kenya and making an impact on the youth. It means so much when someone builds and empowers others to be better.</blockquote>
-        <figcaption>Lorna Mwanga</figcaption>
-      </figure>
-      <figure class="quote">
         <blockquote>Thank you for pushing and inspiring me in all of my professional and personal matters.</blockquote>
         <figcaption>Jovanni Owens</figcaption>
       </figure>
+      <figure class="quote">
+        <blockquote>Thank you for coming to Kenya and making an impact on the youth. It means so much when someone builds and empowers others to be better.</blockquote>
+        <figcaption>Lorna Mwanga</figcaption>
+      </figure>
+    </div>
+    <div class="quotes quotes--compact">
       <figure class="quote">
         <blockquote>You are a blessing to this world and a true gift of change.</blockquote>
         <figcaption>Leila Awale</figcaption>
@@ -443,6 +486,14 @@
   </div>
 </div>
 
+<script>
+  /* MOCKUP ONLY: preview hero headline options with ?h=1, ?h=2 or ?h=3 */
+  (function () {
+    var h = new URLSearchParams(location.search).get('h');
+    if (!h || !/^[123]$/.test(h)) return;
+    document.querySelectorAll('[data-headline]').forEach(function (el) { el.hidden = el.getAttribute('data-headline') !== h; });
+  })();
+</script>
 <script src="js/main.js?v=202612010001"></script>
 <script data-goatcounter="https://billygrahamjr.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
